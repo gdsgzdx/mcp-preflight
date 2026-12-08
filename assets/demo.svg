@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="450" viewBox="0 0 1020 450" role="img" aria-label="mcp-preflight terminal demo showing risky.mcp.json failing with exit 1 and clean.mcp.json passing with exit 0">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0b101b"/>
+    </linearGradient>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Consolas, monospace; font-size: 11.8px; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; fill: #94a3b8; }
+      .prompt { fill: #64748b; }
+      .cmd { fill: #f8fafc; font-weight: 600; }
+      .err { fill: #f87171; font-weight: 700; }
+      .warn { fill: #fbbf24; font-weight: 700; }
+      .ok { fill: #4ade80; font-weight: 700; }
+      .rule { fill: #c084fc; }
+      .dim { fill: #94a3b8; }
+      .msg { fill: #e2e8f0; }
+      .fix { fill: #38bdf8; }
+      .badge-fail { fill: #7f1d1d; }
+      .badge-ok { fill: #14532d; }
+      .badge-txt-fail { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #fecaca; font-weight: 600; }
+      .badge-txt-ok { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #bbf7d0; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1020" height="450" rx="12" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1020" height="36" rx="12" fill="#1e293b"/>
+  <rect x="0" y="24" width="1020" height="12" fill="#1e293b"/>
+  <circle cx="22" cy="18" r="6" fill="#ef4444"/>
+  <circle cx="42" cy="18" r="6" fill="#f59e0b"/>
+  <circle cx="62" cy="18" r="6" fill="#22c55e"/>
+  <text x="510" y="22" text-anchor="middle" class="title">mcp-preflight — terminal demo</text>
+
+  <!-- Command 1: risky.mcp.json -->
+  <text x="24" y="66" class="mono"><tspan class="prompt">$ </tspan><tspan class="cmd">python mcp_preflight.py examples/risky.mcp.json</tspan></text>
+  <rect x="934" y="51" width="62" height="20" rx="4" class="badge-fail"/>
+  <text x="965" y="65" text-anchor="middle" class="badge-txt-fail">exit 1</text>
+
+  <text x="24" y="92" class="mono"><tspan class="err">ERROR</tspan> <tspan class="rule">[SECRET_LITERAL]</tspan> <tspan class="dim">examples/risky.mcp.json [github]</tspan><tspan class="msg">: hardcoded secret in env.GITHUB_PERSONAL_ACCESS_TOKEN (ghp_9x...7mQ1)</tspan></text>
+  <text x="24" y="110" class="mono"><tspan xml:space="preserve">      </tspan><tspan class="fix">fix:</tspan><tspan class="msg"> replace with "${GITHUB_PERSONAL_ACCESS_TOKEN}" and set it via environment</tspan></text>
+
+  <text x="24" y="136" class="mono"><tspan class="warn">WARN </tspan> <tspan class="rule">[UNPINNED_PACKAGE]</tspan> <tspan class="dim">examples/risky.mcp.json [github]</tspan><tspan class="msg">: unpinned npx package '@modelcontextprotocol/server-github' (can drift across runs)</tspan></text>
+  <text x="24" y="154" class="mono"><tspan xml:space="preserve">      </tspan><tspan class="fix">fix:</tspan><tspan class="msg"> pin an explicit version, e.g. '@modelcontextprotocol/server-github@&lt;version&gt;'</tspan></text>
+
+  <text x="24" y="180" class="mono"><tspan class="err">ERROR</tspan> <tspan class="rule">[UNSET_ENV_VAR]</tspan> <tspan class="dim">examples/risky.mcp.json [postgres]</tspan><tspan class="msg">: env.DATABASE_URL references ${PROD_DATABASE_URL} (not set in environment)</tspan></text>
+  <text x="24" y="198" class="mono"><tspan xml:space="preserve">      </tspan><tspan class="fix">fix:</tspan><tspan class="msg"> export PROD_DATABASE_URL=... or pass --env-file .env</tspan></text>
+
+  <text x="24" y="224" class="mono"><tspan class="err">ERROR</tspan> <tspan class="rule">[MISSING_COMMAND]</tspan> <tspan class="dim">examples/risky.mcp.json [postgres]</tspan><tspan class="msg">: command 'postgres-mcp-local' not found on PATH</tspan></text>
+  <text x="24" y="242" class="mono"><tspan xml:space="preserve">      </tspan><tspan class="fix">fix:</tspan><tspan class="msg"> install 'postgres-mcp-local' or update command to a valid executable path</tspan></text>
+
+  <text x="24" y="268" class="mono"><tspan class="warn">WARN </tspan> <tspan class="rule">[RISKY_FLAG]</tspan> <tspan class="dim">examples/risky.mcp.json [chrome-devtools]</tspan><tspan class="msg">: risky flag '--autoConnect'</tspan></text>
+  <text x="24" y="286" class="mono"><tspan xml:space="preserve">      </tspan><tspan class="fix">fix:</tspan><tspan class="msg"> attaches to your personal Chrome session &amp; all open tabs; prefer --isolated or --headless</tspan></text>
+
+  <text x="24" y="320" class="mono"><tspan class="err">FAIL</tspan><tspan class="msg">: 3 error(s), 2 warning(s) across 3 server(s) in 1 file(s).</tspan></text>
+
+  <!-- Divider -->
+  <line x1="24" y1="346" x2="996" y2="346" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Command 2: clean.mcp.json -->
+  <text x="24" y="378" class="mono"><tspan class="prompt">$ </tspan><tspan class="cmd">python mcp_preflight.py examples/clean.mcp.json</tspan></text>
+  <rect x="934" y="363" width="62" height="20" rx="4" class="badge-ok"/>
+  <text x="965" y="377" text-anchor="middle" class="badge-txt-ok">exit 0</text>
+
+  <text x="24" y="406" class="mono"><tspan class="ok">OK</tspan><tspan class="msg">: 0 errors, 0 warnings across 2 server(s) in 1 file(s).</tspan></text>
+</svg>

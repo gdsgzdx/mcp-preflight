@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "local-notes": {
+      "command": "python",
+      "args": ["-m", "mcp_notes", "--read-only"]
+    },
+    "docs-remote": {
+      "url": "https://mcp.context7.com/mcp"
+    }
+  }
+}
